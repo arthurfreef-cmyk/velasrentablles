@@ -221,9 +221,61 @@ function BotonPlanes({
   );
 }
 
+interface BotonCheckoutProps {
+  href: string;
+  plano: "completo" | "basico";
+  pais: Pais;
+  children: ReactNode;
+  className?: string;
+}
+
+function BotonCheckout({ href, plano, pais, children, className }: BotonCheckoutProps) {
+  const trackEvent = useTrackMetaEvent();
+
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    const precio = plano === "completo" ? pais.precio : pais.precioEsencial;
+    const valorNumerico = parsePriceValue(precio);
+
+    void trackEvent({
+      eventName: "InitiateCheckout",
+      value: valorNumerico,
+      currency: pais.moneda,
+      contentName: `Plan ${plano} - ${pais.nombre}`,
+      contentIds: [`plan-${plano}`],
+      contentType: "product",
+      numItems: 1,
+      extra: { pais_id: pais.id, plano },
+    });
+
+    // Let the default navigation happen after a brief moment so the pixel fires.
+    if (href.startsWith("http")) {
+      event.preventDefault();
+      window.location.href = href;
+    }
+  };
+
+  return (
+    <a
+      href={href}
+      onClick={handleClick}
+      className={className}
+    >
+      {children}
+    </a>
+  );
+}
+
+function parsePriceValue(price: string): number | undefined {
+  const match = price.replace(/\./g, "").replace(/,/g, ".").match(/[\d.]+/);
+  if (!match) return undefined;
+  const parsed = parseFloat(match[0]);
+  return Number.isFinite(parsed) ? parsed : undefined;
+}
+
 function Oferta() {
   const { pais: paisBusqueda } = Route.useSearch();
   const [pais, setPais] = useState<Pais | null>(paisBusqueda ? PAISES[paisBusqueda] : null);
+  const trackEvent = useTrackMetaEvent();
 
   useEffect(() => {
     if (pais) return;
@@ -234,6 +286,20 @@ function Oferta() {
       /* ignora */
     }
   }, [pais]);
+
+  useEffect(() => {
+    if (!pais) return;
+
+    void trackEvent({
+      eventName: "ViewContent",
+      value: parsePriceValue(pais.precio),
+      currency: pais.moneda,
+      contentName: "365 Días de Velas Rentables",
+      contentIds: ["365-velas-rentables"],
+      contentType: "product",
+      extra: { pais_id: pais.id },
+    });
+  }, [pais, trackEvent]);
 
   return (
     <div className="min-h-screen">
