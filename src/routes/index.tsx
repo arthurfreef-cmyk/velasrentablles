@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ChevronRight, Loader2, ShieldCheck, Zap, Clock } from "lucide-react";
 import { LISTA_PAISES, type Pais, type PaisId } from "@/lib/paises";
 import { cn } from "@/lib/utils";
+import { useTrackMetaEvent } from "@/hooks/use-meta-events";
 import packAsset from "@/assets/pack-365-espanol.png.asset.json";
 
 const HERO = packAsset.url;
@@ -87,11 +88,23 @@ function BotonPais({
 
 function Presell() {
   const navigate = useNavigate();
+  const trackEvent = useTrackMetaEvent();
   const [elegido, setElegido] = useState<PaisId | null>(null);
 
   const elegir = (id: PaisId) => {
     if (elegido) return;
     setElegido(id);
+
+    const pais = LISTA_PAISES.find((p) => p.id === id);
+    if (pais) {
+      void trackEvent({
+        eventName: "Lead",
+        contentName: `Selección país - ${pais.nombre}`,
+        contentType: "country_selector",
+        extra: { pais_id: id, moneda: pais.moneda },
+      });
+    }
+
     try {
       localStorage.setItem("pais", id);
     } catch {
