@@ -56,7 +56,7 @@ const responseSchema = z.object({
 export type MetaCapiResponse = z.infer<typeof responseSchema>;
 
 export const sendMetaEvent = createServerFn({ method: "POST" })
-  .inputValidator((data) => eventSchema.parse(data))
+  .validator((data) => eventSchema.parse(data))
   .handler(async ({ data }): Promise<MetaCapiResponse> => {
     const accessToken = process.env["META_ACCESS_TOKEN"];
     if (!accessToken) {
