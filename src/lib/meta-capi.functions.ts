@@ -73,7 +73,7 @@ export const sendMetaEvent = createServerFn({ method: "POST" })
 
     const testCode = process.env["META_TEST_EVENT_CODE"];
     if (testCode) {
-      payload.test_event_code = testCode;
+      payload["test_event_code"] = testCode;
     }
 
     try {
