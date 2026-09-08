@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode, type MouseEvent } from "react";
 import { CHECKOUT_URL, PAISES, esPaisId, type Pais, type PaisId } from "@/lib/paises";
+import { useTrackMetaEvent } from "@/hooks/use-meta-events";
 import packAsset from "@/assets/pack-365-espanol.png.asset.json";
 import basicoAsset from "@/assets/mockup-plan-basico.png.asset.json";
 
