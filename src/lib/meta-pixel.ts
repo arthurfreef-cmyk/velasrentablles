@@ -7,24 +7,33 @@
 
 export const META_PIXEL_ID = "1624835922549809";
 
+type EventData = Record<string, unknown>;
+
 type FbqCommand =
-  | ["track", string, Record<string, unknown>?]
-  | ["trackCustom", string, Record<string, unknown>?];
+  | ["track", string, EventData]
+  | ["trackCustom", string, EventData]
+  | ["init", string, EventData];
+
+interface MetaPixelApi {
+  (...args: FbqCommand): void;
+  callMethod?: (...args: unknown[]) => void;
+  queue?: unknown[];
+  loaded?: boolean;
+  version?: string;
+  push?: (args: FbqCommand) => void;
+}
 
 interface MetaPixelWindow extends Window {
-  fbq?: {
-    (...args: FbqCommand | ["init", string, Record<string, unknown>?]): void;
-    callMethod?: (...args: unknown[]) => void;
-    queue?: unknown[];
-    loaded?: boolean;
-    version?: string;
-    push?: (args: FbqCommand) => void;
-  };
-  _fbq?: typeof window.fbq;
+  fbq?: MetaPixelApi;
+  _fbq?: MetaPixelApi;
 }
 
 function isBrowser() {
   return typeof window !== "undefined";
+}
+
+function getWindow(): MetaPixelWindow | undefined {
+  return isBrowser() ? (window as MetaPixelWindow) : undefined;
 }
 
 /**
@@ -52,11 +61,8 @@ export function getFbc(): string | undefined {
  * Safe to call multiple times: subsequent calls are no-ops.
  */
 export function initMetaPixel(): void {
-  if (!isBrowser()) return;
-
-  const w = window as MetaPixelWindow;
-  if (w.fbq) {
-    // Already initialized.
+  const w = getWindow();
+  if (!w || w.fbq) {
     return;
   }
 
@@ -68,26 +74,25 @@ export function initMetaPixel(): void {
   firstScript?.parentNode?.insertBefore(script, firstScript);
 
   // Bootstrap fbq queue exactly as Meta's snippet does.
-  w.fbq = function (...args: FbqCommand | ["init", string, Record<string, unknown>?]) {
-    if ((w.fbq as { callMethod?: (...args: unknown[]) => void }).callMethod) {
-      (w.fbq as { callMethod: (...args: unknown[]) => void }).callMethod.apply(
-        w.fbq,
-        args as unknown[],
-      );
+  const fbq = function (...args: FbqCommand) {
+    if (fbq.callMethod) {
+      fbq.callMethod.apply(fbq, args as unknown[]);
     } else {
-      (w.fbq as { queue?: unknown[] }).queue?.push(args);
+      fbq.queue?.push(args);
     }
-  };
+  } as MetaPixelApi;
 
-  if (!w._fbq) w._fbq = w.fbq;
-  w.fbq.loaded = true;
-  w.fbq.version = "2.0";
-  w.fbq.queue = [];
+  fbq.queue = [];
+  fbq.loaded = true;
+  fbq.version = "2.0";
 
-  w.fbq("init", META_PIXEL_ID, {
+  w.fbq = fbq;
+  if (!w._fbq) w._fbq = fbq;
+
+  fbq("init", META_PIXEL_ID, {
     external_id: generateExternalId(),
   });
-  w.fbq("track", "PageView");
+  fbq("track", "PageView", {});
 }
 
 /**
@@ -97,12 +102,12 @@ export function trackMetaEvent(
   eventName: string,
   data?: Record<string, unknown>,
 ): void {
-  if (!isBrowser()) return;
-  const w = window as MetaPixelWindow;
+  const w = getWindow();
+  if (!w) return;
   if (!w.fbq) {
     initMetaPixel();
   }
-  w.fbq?.("track", eventName, data);
+  w.fbq?.("track", eventName, data ?? {});
 }
 
 /**
@@ -112,12 +117,12 @@ export function trackMetaCustomEvent(
   eventName: string,
   data?: Record<string, unknown>,
 ): void {
-  if (!isBrowser()) return;
-  const w = window as MetaPixelWindow;
+  const w = getWindow();
+  if (!w) return;
   if (!w.fbq) {
     initMetaPixel();
   }
-  w.fbq?.("trackCustom", eventName, data);
+  w.fbq?.("trackCustom", eventName, data ?? {});
 }
 
 function generateExternalId(): string {

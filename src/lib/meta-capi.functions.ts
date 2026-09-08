@@ -27,16 +27,14 @@ const userDataSchema = z.object({
   external_id: z.string().optional(),
 });
 
-const customDataSchema = z
-  .object({
-    value: z.number().optional(),
-    currency: z.string().optional(),
-    content_ids: z.array(z.string()).optional(),
-    content_name: z.string().optional(),
-    content_type: z.string().optional(),
-    num_items: z.number().optional(),
-  })
-  .passthrough();
+const customDataSchema = z.object({
+  value: z.number().optional(),
+  currency: z.string().optional(),
+  content_ids: z.array(z.string()).optional(),
+  content_name: z.string().optional(),
+  content_type: z.string().optional(),
+  num_items: z.number().optional(),
+});
 
 const eventSchema = z.object({
   event_name: z.string(),
@@ -50,9 +48,16 @@ const eventSchema = z.object({
 
 export type MetaCapEvent = z.infer<typeof eventSchema>;
 
+const responseSchema = z.object({
+  success: z.boolean(),
+  error: z.string().optional(),
+});
+
+export type MetaCapiResponse = z.infer<typeof responseSchema>;
+
 export const sendMetaEvent = createServerFn({ method: "POST" })
   .inputValidator((data) => eventSchema.parse(data))
-  .handler(async ({ data }) => {
+  .handler(async ({ data }): Promise<MetaCapiResponse> => {
     const accessToken = process.env["META_ACCESS_TOKEN"];
     if (!accessToken) {
       // Log silently so the app keeps working while the token is not configured.
@@ -62,10 +67,14 @@ export const sendMetaEvent = createServerFn({ method: "POST" })
 
     const url = `https://graph.facebook.com/${GRAPH_API_VERSION}/${META_PIXEL_ID}/events?access_token=${accessToken}`;
 
-    const payload = {
+    const payload: Record<string, unknown> = {
       data: [data],
-      test_event_code: process.env["META_TEST_EVENT_CODE"],
     };
+
+    const testCode = process.env["META_TEST_EVENT_CODE"];
+    if (testCode) {
+      payload.test_event_code = testCode;
+    }
 
     try {
       const response = await fetch(url, {
@@ -74,14 +83,14 @@ export const sendMetaEvent = createServerFn({ method: "POST" })
         body: JSON.stringify(payload),
       });
 
-      const result = (await response.json()) as Record<string, unknown>;
+      const result = (await response.json()) as { error?: { message?: string } };
 
       if (!response.ok) {
         console.warn("[Meta CAPI] Graph API error:", result);
-        return { success: false, error: "graph_api_error", details: result };
+        return { success: false, error: result.error?.message ?? "graph_api_error" };
       }
 
-      return { success: true, result };
+      return { success: true };
     } catch (error) {
       console.error("[Meta CAPI] Network error:", error);
       return { success: false, error: "network_error" };
