@@ -471,12 +471,14 @@ function Oferta() {
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">o {pais.cuotasEsencial}</p>
                 <p className="mt-1 text-xs font-bold">Garantía de 7 días</p>
-                <a
+                <BotonCheckout
                   href={CHECKOUT_URL}
+                  plano="basico"
+                  pais={pais}
                   className="mt-4 inline-flex w-full items-center justify-center rounded-full border border-border bg-secondary px-6 py-3.5 text-sm font-extrabold uppercase tracking-wide"
                 >
                   Quiero el plan básico
-                </a>
+                </BotonCheckout>
                 <p className="mt-3 text-[11px] text-muted-foreground">
                   Checkout seguro • Tarjeta en hasta 3 pagos
                 </p>
