@@ -12,13 +12,13 @@ import { sendMetaEvent, type MetaCapEvent } from "@/lib/meta-capi.functions";
 
 interface TrackPayload {
   eventName: string;
-  value?: number;
-  currency?: string;
-  contentIds?: string[];
-  contentName?: string;
-  contentType?: string;
-  numItems?: number;
-  extra?: Record<string, unknown>;
+  value?: number | undefined;
+  currency?: string | undefined;
+  contentIds?: string[] | undefined;
+  contentName?: string | undefined;
+  contentType?: string | undefined;
+  numItems?: number | undefined;
+  extra?: Record<string, unknown> | undefined;
 }
 
 function useClientInfo() {
