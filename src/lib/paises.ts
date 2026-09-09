@@ -79,7 +79,8 @@ export const PAISES: Record<PaisId, Pais> = {
 
 export const LISTA_PAISES = Object.values(PAISES);
 
-export const CHECKOUT_URL = "https://go.perfectpay.com.br/PPU38CQDNFA";
+export const CHECKOUT_URL =
+  "https://pay.mycheckoutt.com/01a0811c-bff8-704b-82a5-34073e8ca841";
 
 export function esPaisId(valor: string | null | undefined): valor is PaisId {
   return !!valor && valor in PAISES;
