@@ -81,12 +81,12 @@ export const PAISES: Record<PaisId, Pais> = {
     nombre: "España",
     bandera: "🇪🇸",
     moneda: "EUR",
-    precio: "5,05 €",
-    precioAntes: "25,25 €",
-    cuotas: "3 pagos de 1,68 €",
-    precioEsencial: "2,56 €",
-    precioEsencialAntes: "12,80 €",
-    cuotasEsencial: "3 pagos de 0,85 €",
+    precio: "5,07 €",
+    precioAntes: "25,35 €",
+    cuotas: "3 pagos de 1,69 €",
+    precioEsencial: "2,57 €",
+    precioEsencialAntes: "12,85 €",
+    cuotasEsencial: "3 pagos de 0,86 €",
   },
 };
 
