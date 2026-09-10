@@ -1,4 +1,4 @@
-export type PaisId = "mx" | "co" | "pe" | "ar" | "cl";
+export type PaisId = "mx" | "co" | "pe" | "ar" | "cl" | "es";
 
 export type Pais = {
   id: PaisId;
