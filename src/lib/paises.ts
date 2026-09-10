@@ -1,4 +1,4 @@
-export type PaisId = "mx" | "co" | "pe" | "ar" | "cl";
+export type PaisId = "mx" | "co" | "pe" | "ar" | "cl" | "es";
 
 export type Pais = {
   id: PaisId;
@@ -75,6 +75,18 @@ export const PAISES: Record<PaisId, Pais> = {
     precioEsencial: "$2.793 CLP",
     precioEsencialAntes: "$13.965 CLP",
     cuotasEsencial: "3 pagos de $931 CLP",
+  },
+  es: {
+    id: "es",
+    nombre: "España",
+    bandera: "🇪🇸",
+    moneda: "EUR",
+    precio: "5,07 €",
+    precioAntes: "25,35 €",
+    cuotas: "3 pagos de 1,69 €",
+    precioEsencial: "2,57 €",
+    precioEsencialAntes: "12,85 €",
+    cuotasEsencial: "3 pagos de 0,86 €",
   },
 };
 
