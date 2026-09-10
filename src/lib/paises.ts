@@ -76,6 +76,18 @@ export const PAISES: Record<PaisId, Pais> = {
     precioEsencialAntes: "$13.965 CLP",
     cuotasEsencial: "3 pagos de $931 CLP",
   },
+  es: {
+    id: "es",
+    nombre: "España",
+    bandera: "🇪🇸",
+    moneda: "EUR",
+    precio: "5,05 €",
+    precioAntes: "25,25 €",
+    cuotas: "3 pagos de 1,68 €",
+    precioEsencial: "2,56 €",
+    precioEsencialAntes: "12,80 €",
+    cuotasEsencial: "3 pagos de 0,85 €",
+  },
 };
 
 export const LISTA_PAISES = Object.values(PAISES);
