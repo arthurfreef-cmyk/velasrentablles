@@ -90,6 +90,27 @@ const BONOS = [
   },
 ];
 
+const TESTIMONIOS = [
+  {
+    cita:
+      "Ya vendí mi primer lote completo usando solo las recetas del primer mes. El paso a paso es tan claro que no tuve ninguna duda.",
+    nombre: "Mariana G.",
+    detalle: "Ciudad de México",
+  },
+  {
+    cita:
+      "Lo que más me ayudó fue la planilla financiera y el calendario de contenido. Dejé de improvisar y hoy tengo pedidos todas las semanas.",
+    nombre: "Carolina R.",
+    detalle: "Bogotá, Colombia",
+  },
+  {
+    cita:
+      "Empecé desde cero, sin saber nada de velas. En tres meses ya tenía mi catálogo y clientas fijas. La comunidad vale oro.",
+    nombre: "Lucía F.",
+    detalle: "Madrid, España",
+  },
+] as const;
+
 const ITEMS_COMPLETO = [
   "365 Días de Velas Rentables: guía completa anual",
   "Calendario de contenido para redes sociales",
