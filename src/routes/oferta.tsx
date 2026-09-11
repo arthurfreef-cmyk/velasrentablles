@@ -400,6 +400,32 @@ function Oferta() {
         </div>
       </section>
 
+      {/* Testimonios */}
+      <section className="mx-auto max-w-5xl px-4 py-8 sm:px-5 sm:py-10">
+        <h2 className="text-center text-xl sm:text-4xl">
+          Lo que dicen quienes ya están dentro
+        </h2>
+        <p className="mt-3 text-center text-sm text-muted-foreground">
+          Más de 2.400 alumnas con calificación promedio de 4.9/5
+        </p>
+        <div className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-4">
+          {TESTIMONIOS.map((t) => (
+            <figure key={t.nombre} className="card-soft flex flex-col p-5">
+              <p className="text-gold text-sm tracking-widest" aria-label="Calificación 5 de 5">
+                ★★★★★
+              </p>
+              <blockquote className="mt-3 flex-1 text-sm text-muted-foreground">
+                “{t.cita}”
+              </blockquote>
+              <figcaption className="mt-4 text-xs">
+                <span className="font-bold">{t.nombre}</span>
+                <span className="text-muted-foreground"> · {t.detalle}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       {/* Aprendizajes */}
       <section className="mx-auto max-w-5xl px-4 py-8 sm:px-5 sm:py-10">
         <h2 className="text-center text-xl sm:text-4xl">Qué vas a aprender en 365 días</h2>
@@ -575,16 +601,21 @@ function Oferta() {
       </section>
 
       {/* Garantía */}
-      <section className="mx-auto max-w-2xl px-4 py-8 text-center sm:px-5 sm:py-10">
-        <h2 className="text-xl sm:text-3xl">Tu acceso es totalmente seguro</h2>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Podrás acceder al contenido, explorar los modelos y ver las recetas con tranquilidad. Si
-          notas que el material no es para ti, basta con solicitar el reembolso dentro del plazo de
-          garantía de 7 días.
-        </p>
-        <p className="mt-4 inline-block rounded-full border border-border bg-secondary px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-widest text-muted-foreground">
-          Garantía de 7 días
-        </p>
+      <section className="mx-auto max-w-2xl px-4 py-8 sm:px-5 sm:py-10">
+        <div className="card-soft p-6 text-center sm:p-8">
+          <span className="inline-block rounded-full border border-border bg-secondary px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-widest text-muted-foreground">
+            Garantía incondicional de 7 días
+          </span>
+          <h2 className="mt-4 text-xl sm:text-3xl">Compra sin riesgo</h2>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Accede al contenido, explora los modelos y prueba las recetas con tranquilidad. Si
+            dentro de los 7 días notas que el material no es para ti, escríbenos y te devolvemos
+            el 100% de tu dinero, sin preguntas ni letra pequeña.
+          </p>
+          <p className="mt-4 text-xs font-bold">
+            El pago se procesa en un entorno cifrado y tus datos de pago nunca quedan con nosotras.
+          </p>
+        </div>
       </section>
 
       {/* FAQ */}
