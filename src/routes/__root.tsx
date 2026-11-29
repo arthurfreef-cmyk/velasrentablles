@@ -126,6 +126,21 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useMetaPixel();
 
+  useEffect(() => {
+    const w = window as Window & { pixelId?: string };
+    w.pixelId = "6b0c3fa149b145952c9b93d8";
+
+    const scriptId = "utmify-pixel-script";
+    if (document.getElementById(scriptId)) return;
+
+    const script = document.createElement("script");
+    script.id = scriptId;
+    script.src = "https://cdn.utmify.com.br/scripts/pixel/pixel.js";
+    script.async = true;
+    script.defer = true;
+    (document.head || document.documentElement).appendChild(script);
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
