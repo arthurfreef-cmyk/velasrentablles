@@ -1,13 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode, type MouseEvent } from "react";
-import { CHECKOUT_URL, PAISES, esPaisId, type Pais, type PaisId } from "@/lib/paises";
+import { PAISES, esPaisId, type Pais, type PaisId } from "@/lib/paises";
 import { useTrackMetaEvent } from "@/hooks/use-meta-events";
 import packAsset from "@/assets/pack-365-espanol.png.asset.json";
-import basicoAsset from "@/assets/mockup-plan-basico.png.asset.json";
 
 const HERO = packAsset.url;
 const PACK = packAsset.url;
-const PACK_BASICO = basicoAsset.url;
 
 const GALERIA = [
   "5ffe81a1-dd51-4665-aee8-184b6d3a840f/porDfq2056136.jpg",
@@ -244,7 +242,7 @@ function BotonPlanes({
 
 interface BotonCheckoutProps {
   href: string;
-  plano: "completo" | "basico";
+  plano: "completo";
   pais: Pais;
   children: ReactNode;
   className?: string;
@@ -254,8 +252,7 @@ function BotonCheckout({ href, plano, pais, children, className }: BotonCheckout
   const trackEvent = useTrackMetaEvent();
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    const precio = plano === "completo" ? pais.precio : pais.precioEsencial;
-    const valorNumerico = parsePriceValue(precio);
+    const valorNumerico = parsePriceValue(pais.precio);
 
     void trackEvent({
       eventName: "InitiateCheckout",
@@ -488,50 +485,7 @@ function Oferta() {
         {!pais ? (
           <ElegirPais />
         ) : (
-          <div className="mt-8 grid gap-4 lg:grid-cols-2">
-            {/* Esencial */}
-            <div className="card-soft flex flex-col border-primary p-5 sm:p-6">
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-muted-foreground">
-                Plan Básico
-              </span>
-              <img
-                src={PACK_BASICO}
-                alt="Plan Básico: guía 365 Días de Velas Rentables con guías de ceras y aromas"
-                loading="lazy"
-                className="mt-4 w-full rounded-xl"
-              />
-              <p className="mt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                Recibes solo el material principal:
-              </p>
-              <ul className="mt-2 space-y-2 text-sm">
-                <li className="font-bold">365 Días de Velas Rentables: guía completa anual</li>
-                <li className="text-muted-foreground">
-                  Sin bonos ni materiales extra — solo los 365 modelos con recetas
-                </li>
-              </ul>
-              <div className="mt-auto pt-6 text-center">
-                <p className="text-sm text-muted-foreground">
-                  De <span className="line-through">{pais.precioEsencialAntes}</span> por:
-                </p>
-                <p className="font-display text-4xl font-extrabold text-gold">
-                  {pais.precioEsencial}
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">o {pais.cuotasEsencial}</p>
-                <p className="mt-1 text-xs font-bold">Garantía de 7 días</p>
-                <BotonCheckout
-                  href={CHECKOUT_URL}
-                  plano="basico"
-                  pais={pais}
-                  className="mt-4 inline-flex w-full items-center justify-center rounded-full border border-border bg-secondary px-6 py-3.5 text-sm font-extrabold uppercase tracking-wide"
-                >
-                  Quiero el plan básico
-                </BotonCheckout>
-                <p className="mt-3 text-[11px] text-muted-foreground">
-                  Checkout seguro • Tarjeta en hasta 3 pagos
-                </p>
-              </div>
-            </div>
-
+          <div className="mx-auto mt-8 grid max-w-xl gap-4">
             {/* Completo */}
             <div className="card-soft flex flex-col border-primary p-5 sm:p-6">
               <div className="flex flex-wrap items-center gap-2">
