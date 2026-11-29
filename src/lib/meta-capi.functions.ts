@@ -8,7 +8,7 @@ import { z } from "zod";
  * exposed to the browser.
  */
 
-const META_PIXEL_ID = "1624835922549809";
+const META_PIXEL_ID = "1110187535168197";
 const GRAPH_API_VERSION = "v18.0";
 
 const userDataSchema = z.object({
