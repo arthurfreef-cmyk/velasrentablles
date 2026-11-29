@@ -5,7 +5,7 @@
  * mutates `window.fbq`. Never import it in a server-only module.
  */
 
-export const META_PIXEL_ID = "1624835922549809";
+export const META_PIXEL_ID = "1110187535168197";
 
 type EventData = Record<string, unknown>;
 
