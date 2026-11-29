@@ -525,7 +525,7 @@ function Oferta() {
                 <p className="mt-1 text-xs text-muted-foreground">o {pais.cuotas}</p>
                 <p className="mt-1 text-xs font-bold">Garantía de 7 días</p>
                 <BotonCheckout
-                  href={CHECKOUT_URL}
+                  href="https://pay.hotmart.com/U108719617Q?checkoutMode=10"
                   plano="completo"
                   pais={pais}
                   className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-4 text-sm font-extrabold uppercase tracking-wide text-accent-foreground transition-transform hover:-translate-y-0.5"
