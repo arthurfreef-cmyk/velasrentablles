@@ -12,16 +12,16 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "preload", as: "image", href: HERO }],
     meta: [
-      { title: "¿Desde dónde nos ves? | 365 Días de Velas Rentables" },
+      { title: "365 Días de Velas Rentables | Consulta el precio en tu moneda" },
       {
         name: "description",
         content:
-          "Elige tu país y mira el precio en tu moneda del guía 365 Días de Velas Rentables.",
+          "Descubre la guía 365 Días de Velas Rentables y consulta el precio disponible para tu país.",
       },
-      { property: "og:title", content: "¿Desde dónde nos ves? | Velas Rentables" },
+      { property: "og:title", content: "365 Días de Velas Rentables" },
       {
         property: "og:description",
-        content: "Elige tu país y mira el precio en tu moneda con acceso inmediato.",
+        content: "Selecciona tu país para consultar el precio en tu moneda y conocer la guía completa.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -71,7 +71,7 @@ function BotonPais({
       <span className="flex min-w-0 flex-col">
         <span className="font-display truncate text-lg font-extrabold">{pais.nombre}</span>
         <span className="text-xs font-semibold text-muted-foreground">
-          Precios en {pais.moneda}
+          Consultar precio en {pais.moneda}
         </span>
       </span>
 
@@ -116,16 +116,16 @@ function Presell() {
   return (
     <div className="min-h-screen">
       <div className="bg-accent py-2.5 text-center text-xs font-extrabold tracking-wide text-accent-foreground sm:text-sm">
-        ⚡ SOLO HOY: ASEGURA TU ACCESO
+        🌎 PRECIO EN TU MONEDA • ACCESO DIGITAL
       </div>
 
       <main className="mx-auto flex max-w-2xl flex-col items-center px-5 py-10 text-center sm:py-16">
         <span className="rounded-full border border-border bg-secondary px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-widest text-muted-foreground">
-          Guía completa anual
+          365 días de ideas, recetas y creatividad
         </span>
 
         <h1 className="mt-5 text-3xl leading-tight sm:text-5xl">
-          ¿Desde dónde nos <span className="text-gold">ves</span>?
+          Descubre <span className="text-gold">365 Días de Velas Rentables</span>
         </h1>
         <p className="mt-3 max-w-md text-sm text-muted-foreground sm:text-base">
           Elige tu país para ver el precio del guía <strong>365 Días de Velas Rentables</strong> en
@@ -147,12 +147,12 @@ function Presell() {
           aria-live="polite"
           className="mt-4 h-4 text-xs font-bold text-primary"
         >
-          {elegido ? "Preparando tu precio…" : ""}
+          {elegido ? "Preparando tu oferta…" : ""}
         </p>
 
         <img
           src={HERO}
-          alt="365 Días de Velas Rentables — guía completa anual"
+          alt="Guía 365 Días de Velas Rentables para crear y vender velas artesanales"
           width={1024}
           height={1024}
           fetchPriority="high"
