@@ -354,7 +354,7 @@ function Oferta() {
 
         <p className="mx-auto mt-6 max-w-xl text-sm font-bold sm:text-base">
           Ganancia comprobada por alumnas de hasta{" "}
-          <span className="text-gold">USD 600</span> al mes
+          <span className="text-gold">USD 1.000</span> al mes
         </p>
         <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">
           ¿Cansada de buscar inspiración y recetas nuevas todos los días? Con 365 Días de Velas
