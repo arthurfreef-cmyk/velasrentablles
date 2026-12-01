@@ -32,8 +32,8 @@ export const Route = createFileRoute("/")({
 
 const GARANTIAS = [
   { Icono: Zap, texto: "Selección rápida" },
-  { Icono: ShieldCheck, texto: "Experiencia personalizada" },
-  { Icono: Clock, texto: "Continúa en el siguiente paso" },
+  { Icono: ShieldCheck, texto: "Pago en checkout Hotmart" },
+  { Icono: Clock, texto: "Producto 100% digital" },
 ] as const;
 
 function BotonPais({
@@ -170,7 +170,25 @@ function Presell() {
             </li>
           ))}
         </ul>
+
+        <div className="mt-8 w-full rounded-2xl border border-border bg-secondary/50 p-4 text-left sm:p-5">
+          <p className="text-sm font-bold">Información clara antes de comprar</p>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            Elegir tu país solo sirve para mostrarte la oferta correspondiente. No se realiza ningún cobro en este paso.
+            Si decides continuar, podrás revisar el precio, los medios de pago y las condiciones en el checkout de Hotmart.
+          </p>
+        </div>
       </main>
+
+      <footer className="border-t border-border px-5 py-6 text-center text-xs text-muted-foreground">
+        <p className="font-semibold text-foreground">365 Días de Velas Rentables</p>
+        <p className="mt-2">Producto digital · Soporte: <a className="underline" href="mailto:soporte@365velas.com">soporte@365velas.com</a></p>
+        <p className="mt-2">
+          <a className="underline" href="/terminos">Términos de uso</a>
+          {" · "}
+          <a className="underline" href="/privacidad">Política de privacidad</a>
+        </p>
+      </footer>
     </div>
   );
 }
