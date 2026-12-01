@@ -101,7 +101,7 @@ function Presell() {
         eventName: "Lead",
         contentName: `Selección país - ${pais.nombre}`,
         contentType: "country_selector",
-        extra: { pais_id: id, moneda: pais.moneda },
+        extra: { pais_id: id },
       });
     }
 
