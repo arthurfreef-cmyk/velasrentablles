@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
 import { PAISES, esPaisId, type Pais, type PaisId } from "@/lib/paises";
 import { useTrackMetaEvent } from "@/hooks/use-meta-events";
 import packAsset from "@/assets/pack-365-espanol.png.asset.json";
@@ -250,12 +250,12 @@ interface BotonCheckoutProps {
 
 function BotonCheckout({ href, plano, pais, children, className }: BotonCheckoutProps) {
   const trackEvent = useTrackMetaEvent();
-  let redirectando = false;
+  const redirectando = useRef(false);
 
   const handleClick = async (event: MouseEvent<HTMLAnchorElement>) => {
-    if (!href.startsWith("http") || redirectando) return;
+    if (!href.startsWith("http") || redirectando.current) return;
     event.preventDefault();
-    redirectando = true;
+    redirectando.current = true;
 
     const valorNumerico = parsePriceValue(pais.precio);
     const envioEvento = trackEvent({
@@ -303,14 +303,23 @@ function Oferta() {
   const trackEvent = useTrackMetaEvent();
 
   useEffect(() => {
-    if (pais) return;
+    if (paisBusqueda) {
+      setPais(PAISES[paisBusqueda]);
+      try {
+        localStorage.setItem("pais", paisBusqueda);
+      } catch {
+        /* El parámetro de la URL sigue permitiendo usar el país seleccionado. */
+      }
+      return;
+    }
+
     try {
       const guardado = localStorage.getItem("pais");
-      if (esPaisId(guardado)) setPais(PAISES[guardado]);
+      setPais(esPaisId(guardado) ? PAISES[guardado] : null);
     } catch {
-      /* ignora */
+      setPais(null);
     }
-  }, [pais]);
+  }, [paisBusqueda]);
 
   useEffect(() => {
     if (!pais) return;
