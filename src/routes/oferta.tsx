@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
 import { PAISES, esPaisId, type Pais, type PaisId } from "@/lib/paises";
 import { useTrackMetaEvent } from "@/hooks/use-meta-events";
@@ -299,27 +299,37 @@ function parsePriceValue(price: string): number | undefined {
 
 function Oferta() {
   const { pais: paisBusqueda } = Route.useSearch();
-  const [pais, setPais] = useState<Pais | null>(paisBusqueda ? PAISES[paisBusqueda] : null);
+  const navigate = useNavigate();
+  const [pais, setPais] = useState<Pais | null>(null);
+  const [validandoAcceso, setValidandoAcceso] = useState(true);
   const trackEvent = useTrackMetaEvent();
 
   useEffect(() => {
-    if (paisBusqueda) {
-      setPais(PAISES[paisBusqueda]);
-      try {
-        localStorage.setItem("pais", paisBusqueda);
-      } catch {
-        /* El parámetro de la URL sigue permitiendo usar el país seleccionado. */
-      }
+    let seleccionConfirmada = false;
+
+    try {
+      seleccionConfirmada =
+        !!paisBusqueda &&
+        sessionStorage.getItem("presell_pais_seleccionado") === paisBusqueda;
+    } catch {
+      seleccionConfirmada = false;
+    }
+
+    if (!seleccionConfirmada || !paisBusqueda || !esPaisId(paisBusqueda)) {
+      setPais(null);
+      setValidandoAcceso(false);
+      void navigate({ to: "/", replace: true });
       return;
     }
 
+    setPais(PAISES[paisBusqueda]);
     try {
-      const guardado = localStorage.getItem("pais");
-      setPais(esPaisId(guardado) ? PAISES[guardado] : null);
+      localStorage.setItem("pais", paisBusqueda);
     } catch {
-      setPais(null);
+      /* La selección de esta sesión sigue siendo válida. */
     }
-  }, [paisBusqueda]);
+    setValidandoAcceso(false);
+  }, [navigate, paisBusqueda]);
 
   useEffect(() => {
     if (!pais) return;
@@ -334,6 +344,10 @@ function Oferta() {
       extra: { pais_id: pais.id },
     });
   }, [pais, trackEvent]);
+
+  if (validandoAcceso || !pais) {
+    return <div className="min-h-screen" aria-busy="true" />;
+  }
 
   return (
     <div className="min-h-screen">
