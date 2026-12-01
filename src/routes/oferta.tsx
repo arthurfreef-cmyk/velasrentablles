@@ -250,11 +250,15 @@ interface BotonCheckoutProps {
 
 function BotonCheckout({ href, plano, pais, children, className }: BotonCheckoutProps) {
   const trackEvent = useTrackMetaEvent();
+  let redirectando = false;
 
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+  const handleClick = async (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!href.startsWith("http") || redirectando) return;
+    event.preventDefault();
+    redirectando = true;
+
     const valorNumerico = parsePriceValue(pais.precio);
-
-    void trackEvent({
+    const envioEvento = trackEvent({
       eventName: "InitiateCheckout",
       value: valorNumerico,
       currency: pais.moneda,
@@ -263,13 +267,16 @@ function BotonCheckout({ href, plano, pais, children, className }: BotonCheckout
       contentType: "product",
       numItems: 1,
       extra: { pais_id: pais.id, plano },
+    }).catch((error) => {
+      console.warn("[Meta Pixel] No se pudo completar InitiateCheckout", error);
     });
 
-    // Let the default navigation happen after a brief moment so the pixel fires.
-    if (href.startsWith("http")) {
-      event.preventDefault();
-      window.location.href = href;
-    }
+    // Give the browser pixel and Conversions API time to send before leaving.
+    await Promise.race([
+      envioEvento,
+      new Promise<void>((resolve) => window.setTimeout(resolve, 1200)),
+    ]);
+    window.location.assign(href);
   };
 
   return (
