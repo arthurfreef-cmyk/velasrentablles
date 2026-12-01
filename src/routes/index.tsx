@@ -12,16 +12,16 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "preload", as: "image", href: HERO }],
     meta: [
-      { title: "365 Días de Velas Rentables | Consulta el precio en tu moneda" },
+      { title: "365 Días de Velas Rentables | Selecciona tu país" },
       {
         name: "description",
         content:
-          "Descubre la guía 365 Días de Velas Rentables y consulta el precio disponible para tu país.",
+          "Descubre la guía 365 Días de Velas Rentables y selecciona tu país para continuar.",
       },
       { property: "og:title", content: "365 Días de Velas Rentables" },
       {
         property: "og:description",
-        content: "Selecciona tu país para consultar el precio en tu moneda y conocer la guía completa.",
+        content: "Selecciona tu país de origen para continuar.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -31,9 +31,9 @@ export const Route = createFileRoute("/")({
 });
 
 const GARANTIAS = [
-  { Icono: Zap, texto: "Acceso inmediato" },
-  { Icono: ShieldCheck, texto: "Garantía de 7 días" },
-  { Icono: Clock, texto: "Pago único" },
+  { Icono: Zap, texto: "Selección rápida" },
+  { Icono: ShieldCheck, texto: "Experiencia personalizada" },
+  { Icono: Clock, texto: "Continúa en el siguiente paso" },
 ] as const;
 
 function BotonPais({
@@ -50,7 +50,7 @@ function BotonPais({
       type="button"
       disabled={estado !== "libre"}
       onClick={() => onSeleccionar(pais.id)}
-      aria-label={`Ver precios para ${pais.nombre} en ${pais.moneda}`}
+      aria-label={`Seleccionar ${pais.nombre} como país de origen`}
       className={cn(
         "card-soft group relative flex w-full items-center gap-3 overflow-hidden px-4 py-4 text-left",
         "transition-all duration-200 ease-out outline-none sm:px-5",
@@ -71,7 +71,7 @@ function BotonPais({
       <span className="flex min-w-0 flex-col">
         <span className="font-display truncate text-lg font-extrabold">{pais.nombre}</span>
         <span className="text-xs font-semibold text-muted-foreground">
-          Consultar precio en {pais.moneda}
+          Continuar desde {pais.nombre}
         </span>
       </span>
 
@@ -116,7 +116,7 @@ function Presell() {
   return (
     <div className="min-h-screen">
       <div className="bg-accent py-2.5 text-center text-xs font-extrabold tracking-wide text-accent-foreground sm:text-sm">
-        🌎 PRECIO EN TU MONEDA • ACCESO DIGITAL
+        🌎 CONTENIDO DIGITAL • ACCESO DESDE TU PAÍS
       </div>
 
       <main className="mx-auto flex max-w-2xl flex-col items-center px-5 py-10 text-center sm:py-16">
@@ -128,8 +128,7 @@ function Presell() {
           Descubre <span className="text-gold">365 Días de Velas Rentables</span>
         </h1>
         <p className="mt-3 max-w-md text-sm text-muted-foreground sm:text-base">
-          Elige tu país para ver el precio del guía <strong>365 Días de Velas Rentables</strong> en
-          tu propia moneda.
+          Selecciona tu país de origen para continuar con la experiencia de <strong>365 Días de Velas Rentables</strong>.
         </p>
 
         <div className="mt-8 grid w-full gap-3">
