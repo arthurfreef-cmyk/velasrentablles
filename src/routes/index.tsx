@@ -128,7 +128,8 @@ function Presell() {
           Descubre <span className="text-gold">365 Días de Velas Rentables</span>
         </h1>
         <p className="mt-3 max-w-md text-sm text-muted-foreground sm:text-base">
-          Selecciona tu país de origen para continuar con la experiencia de <strong>365 Días de Velas Rentables</strong>.
+          Selecciona tu país de origen para continuar con la experiencia de{" "}
+          <strong>365 Días de Velas Rentables</strong>.
         </p>
 
         <div className="mt-8 grid w-full gap-3">
@@ -146,7 +147,7 @@ function Presell() {
           aria-live="polite"
           className="mt-4 h-4 text-xs font-bold text-primary"
         >
-          {elegido ? "Preparando tu oferta…" : ""}
+          {elegido ? "Continuando…" : ""}
         </p>
 
         <img
