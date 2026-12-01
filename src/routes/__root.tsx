@@ -127,17 +127,33 @@ function RootComponent() {
   useMetaPixel();
 
   useEffect(() => {
-    const w = window as Window & { pixelId?: string };
-    w.pixelId = "6b0c3fa149b145952c9b93d8";
-
+    const pixelId = "6b0e5b57e89995dc8cf2795e";
     const scriptId = "utmify-pixel-script";
-    if (document.getElementById(scriptId)) return;
+    const scriptUrl = "https://cdn.utmify.com.br/scripts/pixel/pixel.js";
+
+    // UTMify reads this global when its script initializes.
+    const w = window as Window & { pixelId?: string };
+    w.pixelId = pixelId;
+
+    // Avoid duplicate initialization during route renders or React Strict Mode.
+    const existingScript = document.getElementById(scriptId) as HTMLScriptElement | null;
+    if (existingScript) {
+      if (existingScript.src !== scriptUrl) existingScript.src = scriptUrl;
+      return;
+    }
 
     const script = document.createElement("script");
     script.id = scriptId;
-    script.src = "https://cdn.utmify.com.br/scripts/pixel/pixel.js";
+    script.src = scriptUrl;
     script.async = true;
     script.defer = true;
+    script.dataset.utmifyPixel = pixelId;
+    script.addEventListener(
+      "error",
+      () => console.error("[UTMify] Não foi possível carregar o pixel."),
+      { once: true },
+    );
+
     (document.head || document.documentElement).appendChild(script);
   }, []);
 
