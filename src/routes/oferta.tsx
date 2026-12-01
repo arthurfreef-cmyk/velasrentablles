@@ -382,27 +382,19 @@ function Oferta() {
           className="mx-auto mt-6 aspect-square w-full max-w-lg rounded-2xl sm:mt-8"
         />
 
-        <p className="mx-auto mt-6 max-w-xl text-sm font-bold sm:text-base">
-          Ganancia comprobada por alumnas de hasta{" "}
-          <span className="text-gold">USD 1.000</span> al mes
-        </p>
         <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">
           ¿Cansada de buscar inspiración y recetas nuevas todos los días? Con 365 Días de Velas
           Rentables tendrás un año entero de creatividad y facturación garantizada — un calendario
-          completo de modelos, recetas y estrategias de venta.
+          completo de modelos, recetas y estrategias de venta. Los resultados dependen de la práctica, el tiempo y la dedicación de cada persona.
         </p>
 
         <PrecioBloque pais={pais} />
 
         <p className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs font-semibold text-muted-foreground">
           <span>Compra 100% segura</span>
+          <span>Producto digital</span>
+          <span>Checkout Hotmart</span>
           <span>Garantía de 7 días</span>
-          <span>+2.400 alumnas</span>
-          <span>Calificación 4.9/5</span>
-          <span>Pago seguro</span>
-        </p>
-        <p className="mt-2 text-xs text-muted-foreground">
-          2.418 personas ya adquirieron la guía
         </p>
       </header>
 
@@ -427,29 +419,21 @@ function Oferta() {
         </div>
       </section>
 
-      {/* Testimonios */}
+      {/* Confianza y transparencia */}
       <section className="mx-auto max-w-5xl px-4 py-8 sm:px-5 sm:py-10">
-        <h2 className="text-center text-xl sm:text-4xl">
-          Lo que dicen quienes ya están dentro
-        </h2>
-        <p className="mt-3 text-center text-sm text-muted-foreground">
-          Más de 2.400 alumnas con calificación promedio de 4.9/5
-        </p>
-        <div className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-4">
-          {TESTIMONIOS.map((t) => (
-            <figure key={t.nombre} className="card-soft flex flex-col p-5">
-              <p className="text-gold text-sm tracking-widest" aria-label="Calificación 5 de 5">
-                ★★★★★
-              </p>
-              <blockquote className="mt-3 flex-1 text-sm text-muted-foreground">
-                “{t.cita}”
-              </blockquote>
-              <figcaption className="mt-4 text-xs">
-                <span className="font-bold">{t.nombre}</span>
-                <span className="text-muted-foreground"> · {t.detalle}</span>
-              </figcaption>
-            </figure>
-          ))}
+        <div className="card-soft grid gap-5 p-5 sm:grid-cols-3 sm:p-7">
+          <div>
+            <h2 className="font-display text-base font-extrabold">Contenido 100% digital</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Accede al material desde tu celular, tablet o computadora después de confirmarse el pago.</p>
+          </div>
+          <div>
+            <h2 className="font-display text-base font-extrabold">Pago en Hotmart</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Al continuar, abrirás el checkout de Hotmart para consultar los medios de pago disponibles y completar tu compra.</p>
+          </div>
+          <div>
+            <h2 className="font-display text-base font-extrabold">Garantía de 7 días</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Tu compra incluye la garantía informada en esta oferta. Consulta sus condiciones antes de finalizar el pedido.</p>
+          </div>
         </div>
       </section>
 
@@ -508,9 +492,6 @@ function Oferta() {
         <h2 className="mt-3 text-center text-xl sm:text-4xl">
           Empieza tu año de velas rentables
         </h2>
-        <p className="mt-2 text-center text-xs text-muted-foreground">
-          37 personas adquirieron en los últimos 7 días
-        </p>
 
         {!pais ? (
           <ElegirPais />
@@ -521,9 +502,6 @@ function Oferta() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-accent px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-accent-foreground">
                   Más vendido
-                </span>
-                <span className="text-[11px] font-bold text-muted-foreground">
-                  92% de las personas eligen esta opción
                 </span>
               </div>
               <span className="mt-3 text-[11px] font-extrabold uppercase tracking-widest text-muted-foreground">
@@ -571,9 +549,8 @@ function Oferta() {
         )}
 
         <p className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 text-center text-xs text-muted-foreground">
-          <span>Entorno cifrado (SSL)</span>
-          <span>Pago procesado de forma segura</span>
-          <span>Tus datos de pago no quedan con nosotras</span>
+          <span>Checkout alojado por Hotmart</span>
+          <span>Consulta los medios y condiciones antes de pagar</span>
         </p>
         {pais ? (
           <p className="mt-3 text-center">
@@ -656,8 +633,9 @@ function Oferta() {
           Facebook/Meta y el contenido aquí presentado es responsabilidad exclusiva de la autora.
         </p>
         <p className="mx-auto mt-4 max-w-5xl text-[11px]">
-          © 2026 365 Días de Velas Rentables. Todos los derechos reservados. · Términos de uso ·
-          Política de privacidad
+          © 2026 365 Días de Velas Rentables. Todos los derechos reservados. ·{" "}
+          <Link to="/terminos" className="underline">Términos de uso</Link> ·{" "}
+          <Link to="/privacidad" className="underline">Política de privacidad</Link>
         </p>
       </footer>
     </div>
