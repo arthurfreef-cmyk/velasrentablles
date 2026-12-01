@@ -107,8 +107,10 @@ function Presell() {
 
     try {
       localStorage.setItem("pais", id);
+      // Autoriza la oferta únicamente después de una selección real en la presell.
+      sessionStorage.setItem("presell_pais_seleccionado", id);
     } catch {
-      /* ignora */
+      /* La selección también viaja en la URL. */
     }
     navigate({ to: "/oferta", search: { pais: id } });
   };
