@@ -691,9 +691,14 @@ function PrecioBloque({ pais }: { pais: Pais | null }) {
       <p className="mt-2 text-sm text-muted-foreground line-through">{pais.precioAntes}</p>
       <p className="font-display text-4xl font-extrabold text-gold sm:text-5xl">{pais.precio}</p>
       <p className="mt-1 text-xs text-muted-foreground">o {pais.cuotas}</p>
-      <BotonPlanes className="mt-5 inline-flex w-full">
+      <BotonCheckout
+        href="https://pay.hotmart.com/U108719617Q?checkoutMode=10"
+        plano="completo"
+        pais={pais}
+        className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-4 text-sm font-extrabold uppercase tracking-wide text-accent-foreground transition-transform hover:-translate-y-0.5"
+      >
         ¡Quiero mi guía 365 días ahora!
-      </BotonPlanes>
+      </BotonCheckout>
       <p className="mt-3 text-[11px] text-muted-foreground">
         Pago seguro • Garantía de 7 días • Acceso inmediato
       </p>
